@@ -1,0 +1,141 @@
+1|Grupo sanguíneo
+2|Nacionalidad
+3|Estado civil
+4|Color de ojos
+5|País de nacimiento
+6|Marca de automóvil
+7|Sistema operativo del teléfono móvil
+8|Equipo de fútbol favorito
+9|Titulación universitaria cursada
+10|Idioma materno
+11|Código postal
+12|Número de DNI
+13|Número de teléfono
+14|Número de matrícula de un estudiante
+15|Dorsal de un deportista
+16|Código de barras de un producto
+17|Método de pago
+18|Tipo de contrato laboral
+19|Medio de transporte utilizado
+20|Género musical preferido
+21|Factor Rh de la sangre
+22|Presencia o ausencia de una enfermedad
+23|Mano dominante
+24|Tipo de combustible
+25|Compañía de seguros
+26|Especialidad médica
+27|Provincia de residencia
+28|Tipo de vivienda
+29|Nombre de una asignatura
+30|Religión profesada
+31|Destino turístico elegido
+32|Especie de un animal
+33|Tipo de alergia diagnosticada
+34|Partido político votado
+35|Número identificativo de una habitación de hotel
+36|Número de una línea de autobús
+37|Código identificativo de una empresa
+38|Tipo de navegador de internet
+39|Plataforma de streaming preferida
+40|Día de la semana preferido
+41|Nivel de satisfacción: bajo, medio, alto
+42|Nivel educativo alcanzado
+43|Puesto en una carrera deportiva
+44|Clasificación final de un campeonato
+45|Grado de acuerdo con una afirmación (escala Likert)
+46|Clase social: baja, media, alta
+47|Intensidad del dolor: leve, moderado, intenso
+48|Categoría oficial de un hotel según sus estrellas
+49|Talla de camiseta: XS, S, M, L, XL
+50|Nivel de dominio de un idioma: A1, A2, B1, B2, C1, C2
+51|Grado de dificultad de un examen
+52|Calidad percibida de un servicio: mala, regular, buena, excelente
+53|Nivel de estrés: bajo, moderado, alto
+54|Gravedad de una lesión: leve, moderada, grave
+55|Calificación académica: suspenso, aprobado, notable, sobresaliente
+56|Orden de preferencia entre varios productos
+57|Nivel de riesgo: bajo, medio, alto
+58|Categoría profesional: auxiliar, técnico, técnico superior
+59|Rango militar
+60|Cinturón de karate
+61|Nivel de urgencia en un hospital
+62|Grado de confianza en una institución: ninguno, bajo, medio, alto
+63|Clasificación energética de un electrodoméstico: A, B, C, D, E, F, G
+64|Frecuencia de consumo: nunca, pocas veces, a menudo, siempre
+65|Estadio de una enfermedad: I, II, III, IV
+67|Nivel de experiencia: principiante, intermedio, avanzado
+68|Categoría de ingresos: bajos, medios, altos
+69|Nivel de prioridad de una tarea
+70|Estado de conservación: malo, regular, bueno
+71|Grado de madurez de una fruta: verde, madura, muy madura
+72|Tamaño de una bebida: pequeño, mediano, grande
+73|Valoración de un restaurante de una a cinco estrellas
+74|Posición en un ranking universitario
+75|Nivel de entusiasmo: ninguno, poco, bastante, mucho
+78|Grado de picante indicado como suave, medio o fuerte
+80|Clasificación crediticia: AAA, AA, A, BBB, BB…
+81|Temperatura ambiental en grados Celsius
+82|Temperatura corporal en grados Fahrenheit
+83|Año de nacimiento
+84|Año de fundación de una empresa
+85|Fecha de matriculación expresada en días respecto a una fecha de referencia
+86|Año de graduación universitaria
+87|Temperatura del agua en grados Celsius
+88|Temperatura de un horno en grados Fahrenheit
+89|Altitud respecto al nivel medio del mar
+90|Hora de llegada dentro de un mismo día, sin cruzar medianoche
+91|Año de construcción de un edificio
+92|Año de publicación de un libro
+93|Temperatura de un congelador en grados Celsius
+94|Temperatura exterior en grados Fahrenheit
+97|Coordenada vertical de un objeto respecto a un origen elegido
+98|Fecha de contratación laboral expresada en días respecto a una fecha de referencia
+99|Año de descubrimiento de un planeta
+101|Temperatura de ebullición de un líquido en grados Celsius
+102|Temperatura de una cámara frigorífica en grados Fahrenheit
+104|Elevación de una montaña respecto al nivel medio del mar
+105|Nivel de un río respecto al cero de una estación de medición
+110|Fecha de lanzamiento de un producto expresada en días desde una fecha de referencia
+116|Puntuación z del consumo eléctrico
+117|Temperatura de un motor en grados Celsius
+118|Temperatura de la superficie de un planeta en grados Celsius
+120|Nivel de presión sonora expresado en decibelios (dB SPL)
+121|Masa corporal en kilogramos
+122|Estatura en centímetros
+123|Edad exacta expresada como tiempo desde el nacimiento
+124|Número de hermanos
+125|Número de hijos
+126|Distancia recorrida en kilómetros
+127|Tiempo de reacción en segundos
+128|Duración de un examen
+129|Ingresos brutos mensuales no negativos en euros
+130|Precio de un producto en euros
+131|Temperatura absoluta en kelvin
+132|Superficie de una vivienda
+133|Volumen de agua consumida
+134|Rapidez de un automóvil en km/h
+135|Número de estudiantes matriculados
+136|Número de llamadas recibidas
+137|Consumo eléctrico en kWh
+138|Número de asignaturas aprobadas
+139|Duración de una película
+140|Número de libros leídos
+141|Concentración de glucosa en sangre en mg/dL
+142|Cantidad de combustible consumido
+143|Número de goles marcados
+144|Longitud de una mesa
+145|Ahorros depositados en una cuenta sin saldo negativo
+146|Número de empleados de una empresa
+147|Producción mensual en unidades
+148|Tiempo de espera en una consulta
+149|Frecuencia cardíaca en pulsaciones por minuto
+150|Intensidad luminosa en candelas
+151|Número de errores cometidos en un examen
+152|Número de respuestas correctas de un test
+154|Capacidad de almacenamiento en gigabytes
+155|Número de pasos diarios
+156|Precipitación acumulada en milímetros
+157|Densidad de un material
+158|Duración del sueño en horas
+159|Energía consumida en julios
+160|Tiempo trabajado durante una jornada
