@@ -1,6 +1,9 @@
 """Stevens Challenge · Entrenamiento y concurso multijugador."""
 import csv
 import html
+import hashlib
+import hmac
+import time
 import io
 import math
 import os
@@ -67,6 +70,9 @@ def go(view):
 def home():
     for key in ["room","token","role","practice_order","practice_idx","practice_correct","practice_last","practice_choice"]:
         ss.pop(key,None)
+    ss.pop("teacher_auth",None)
+    ss.pop("teacher_password_input",None)
+    ss.pop("teacher_error",None)
     go("home")
 
 def brand():
@@ -233,18 +239,88 @@ def student_live():
     if data["last"] is not None:
         st.caption("✓ Última respuesta: acierto" if data["last"] else "✗ Última respuesta: error")
 
+def teacher_password():
+    """Nunca enviar la contraseña al cliente ni incluirla en GitHub."""
+    try:
+        password=st.secrets["PROFESSOR_PASSWORD"]
+    except (KeyError, FileNotFoundError):
+        return None
+    return password if isinstance(password,str) and len(password)>=12 else None
+
+def teacher_authenticated():
+    password=teacher_password()
+    marker=ss.get("teacher_auth")
+    if password is None or not isinstance(marker,str):
+        return False
+    return hmac.compare_digest(marker,hashlib.sha256(password.encode("utf-8")).hexdigest())
+
+def authenticate_teacher():
+    # Callback: la entrada se elimina de la sesión después de validarla.
+    entered=ss.pop("teacher_password_input","")
+    ss.pop("teacher_auth",None)
+    ss.pop("teacher_error",None)
+    password=teacher_password()
+    if password is None:
+        ss.teacher_error="El acceso del profesor todavía no está configurado."
+        return
+    if time.time()<ss.get("teacher_retry_after",0):
+        ss.teacher_error="Demasiados intentos. Espera 30 segundos y vuelve a probar."
+        return
+    if not hmac.compare_digest(entered.encode("utf-8"),password.encode("utf-8")):
+        attempts=ss.get("teacher_attempts",0)+1
+        if attempts>=5:
+            ss.teacher_retry_after=time.time()+30
+            attempts=0
+        ss.teacher_attempts=attempts
+        ss.teacher_error="Contraseña incorrecta."
+        return
+    ss.teacher_attempts=0
+    ss.pop("teacher_retry_after",None)
+    ss.teacher_auth=hashlib.sha256(password.encode("utf-8")).hexdigest()
+    ss.view="teacher_ready"
+
+def teacher_login():
+    st.subheader("🔒 Acceso del profesor")
+    if teacher_password() is None:
+        st.info("Acceso del profesor pendiente de configuración. El entrenamiento y la entrada del alumnado siguen disponibles.")
+    else:
+        with st.form("teacher_login"):
+            st.text_input("Contraseña del profesor",type="password",key="teacher_password_input")
+            st.form_submit_button("Acceder",type="primary",on_click=authenticate_teacher)
+        if ss.get("teacher_error"):
+            st.error(ss.pop("teacher_error"))
+    if st.button("Volver al inicio"): home()
+
+def teacher_ready():
+    if not teacher_authenticated():
+        go("teacher_login")
+    st.subheader("Panel del profesor")
+    st.caption("Acceso privado · Sesión iniciada")
+    st.button("Crear partida",type="primary",on_click=create_host)
+    if st.button("Cerrar sesión"): home()
+
 def create_host():
+    if not teacher_authenticated():
+        ss.view="teacher_login"
+        return
     try:
         code,host=db.create()
         ss.room=code; ss.token=host; ss.role="host";ss.view="host"
     except GameError as e: st.error(str(e))
 
 def start_room():
+    if not teacher_authenticated():
+        ss.host_error="Debes identificarte como profesor."
+        return
     try: db.start(ss.room,ss.token)
     except GameError as e: ss.host_error=str(e)
 
 @st.fragment(run_every=1.5)
 def host_live():
+    if not teacher_authenticated():
+        for key in ("teacher_auth","room","token","role"):
+            ss.pop(key,None)
+        go("teacher_login")
     try: data=db.snapshot(ss.room,ss.token,host=True)
     except GameError as e:
         st.error(str(e))
@@ -287,8 +363,10 @@ if ss.view=="home":
     st.button("🎯 Entrenamiento",on_click=new_practice)
     st.caption("Practica las cuatro escalas sin límite de tiempo.")
     st.divider()
-    st.button("Panel del profesor · Crear partida",on_click=create_host)
+    st.button("🔒 Acceso del profesor",on_click=lambda: ss.update(view="teacher_login"))
     st.caption("Usa un nombre o alias. Los resultados se comparten con el profesor y el marcador del grupo.")
+elif ss.view=="teacher_login": teacher_login()
+elif ss.view=="teacher_ready": teacher_ready()
 elif ss.view=="enter": enter()
 elif ss.view=="practice": practice()
 elif ss.view=="student": student_live()
